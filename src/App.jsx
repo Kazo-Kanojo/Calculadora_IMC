@@ -1,8 +1,9 @@
 import Header from "./components/Header"
 import Resultado from "./components/Resultado"
 import { useEffect,useState } from "react"
-import './css/global.css'
-import './css/style.css'
+import "./css/global.css"
+import "./css/estilo.css"
+
 
 function App() {
  
@@ -15,17 +16,16 @@ function App() {
 
   //CRIANDO A FUNÇÃO CALCULAR IMC
   const calcularImc=(e)=>{
-    e.preventDefault(); //Evita o caregamento da página(loading)
-    if(altura > 0 && peso > 0){
-      const imc = peso/(altura*peso)
-      setResultado(imc.toFixed(2))
-      setMostrarResultado(true) 
+    e.preventDefault(); //evita o carregamento da página(loading)
+    if(altura >0 && peso >0){
+      const imc = peso/(altura * altura);
+      setResultado(imc.toFixed(2))//arrendoda para 2 casas decimais
+      setMostrarResultado(true);
     }else{
-      alert("Porfavor insira valores validos")
+      alert("Por favor insira valores Válidos");
       setMostrarResultado(false)
     }
-    const imc = peso/(altura*peso)
-    return setResultado(imc.toFixed(2))
+   
   }
 
   //HOOK- useEffect - realiza um efeito colateral -mostrar resultado
@@ -41,7 +41,7 @@ function App() {
           <Header/>
     <form>
       <div>
-        <label htmlFor="altura">Altura<span>(exemplo:1.8)</span></label>
+        <label htmlFor="altura">Altura<span>(exemplo:1.80)</span></label>
         <input id="altura" type="number" placeholder="Digite sua Altura" 
         onBlur={({target})=>parseInt(setAltura(target.value))} />
       </div>

@@ -1,21 +1,25 @@
-import Tabela from './TabelaImc' 
-import '../css/global.css'
-import '../css/resultado.css'
+import Tabela from './TabelaImc'
+import "../css/resultado.css"
+import "../css/global.css"
+
 function Resultado({resultado}){
-    return(
+    return (
+        
         <div>
             <div className="resultado">
-                <h2>Seu imc é de: <span className="imcSpan">{resultado}</span></h2>
-
+                <h2>
+                Seu IMC é de: <span className="imcSpan">{resultado}</span>
+                </h2>
             </div>
+
             <table className="tabela">
                 <thead className="tableHeader">
                     <tr>
-                    <th>Classificaçã</th>
-                    <th>IMC</th>
-                    </tr>
+                        <th>Classificação</th>
+                        <th>IMC</th>
+                    </tr>          
                 </thead>
-                <tbody className="tablebody">
+                <tbody className="tableBody">
                     <tr>{Tabela(resultado)}</tr>
                 </tbody>
             </table>
