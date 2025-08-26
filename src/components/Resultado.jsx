@@ -1,5 +1,5 @@
 import Tabela from './TabelaImc' 
-import './css/global.css'
+import '../css/global.css'
 import '../css/resultado.css'
 function Resultado({resultado}){
     return(
